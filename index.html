@@ -2,213 +2,104 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#4f46e5">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6d28d9">
+<meta name="description" content="Compress multiple images quickly on your device.">
 <title>Image Compressor Pro</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
-<meta name="theme-color" content="#4f46e5">
-<meta name="description" content="Compress, resize and convert images privately on your device with Image Compressor Pro.">
-
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#e0f2fe,#fce7f3,#ede9fe);min-height:100vh;padding:22px 14px;color:#1e293b}
-.container{max-width:1050px;margin:auto}
-header{text-align:center;margin:8px 0 25px}
-header h1{font-size:30px;color:#6d28d9;margin-bottom:9px}
-header p{color:#64748b;font-size:14px}
-.card{background:#fff;padding:22px;border-radius:19px;box-shadow:0 10px 35px #00000012;margin-bottom:20px}
-.upload-box{border:2px dashed #8b5cf6;background:#f5f3ff;padding:34px 12px;text-align:center;border-radius:15px;cursor:pointer}
-.upload-box:active,.upload-box.dragover{background:#ede9fe}
-.upload-icon{font-size:43px;margin-bottom:10px}
-.upload-box h3{color:#6d28d9;margin-bottom:8px}
-.upload-box p{font-size:13px;color:#64748b;margin-top:5px}
-input[type=file]{display:none}
-.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:20px}
-.control-group label{display:block;font-weight:bold;margin-bottom:9px;color:#334155;font-size:14px}
-.control-group input[type=range]{width:100%;accent-color:#7c3aed}
-.control-group select,.control-group input[type=number]{width:100%;padding:12px;border:1px solid #ddd6fe;border-radius:9px;background:white;font-size:16px}
-.range-value{color:#7c3aed;font-weight:bold;float:right}
-.checkbox{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14px}
-.checkbox input{accent-color:#7c3aed;width:17px;height:17px}
-.buttons{display:flex;gap:11px;flex-wrap:wrap;margin-top:23px}
-button{border:0;border-radius:10px;padding:13px 18px;cursor:pointer;font-weight:bold;font-size:14px}
-button:disabled{opacity:.55}
-.compress-btn{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:white;flex:1}
-.reset-btn{background:#fee2e2;color:#dc2626}
-.download-btn{background:#059669;color:white;width:100%;margin-top:14px}
-.results{display:none}
-.results h2{color:#6d28d9;margin-bottom:18px;font-size:21px}
-.image-card{border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:16px;overflow:hidden}
-.image-card h3{font-size:15px;margin-bottom:12px;overflow-wrap:anywhere}
-.preview-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.preview{text-align:center;min-width:0}
-.preview img{width:100%;height:190px;object-fit:contain;background:#f1f5f9;border-radius:9px}
-.preview p{font-size:12px;margin-top:7px;color:#64748b}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.stat{background:#f5f3ff;padding:12px 5px;border-radius:9px;text-align:center;min-width:0}
-.stat strong{display:block;color:#6d28d9;font-size:16px;margin-bottom:5px;overflow-wrap:anywhere}
-.stat span{font-size:11px;color:#64748b}
-.status{text-align:center;color:#059669;font-weight:bold;font-size:13px;margin-top:14px;line-height:1.5}
-.remove-btn{float:right;background:#fee2e2;color:#dc2626;padding:7px 10px;font-size:12px}.batch-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;padding:13px;background:#f5f3ff;border-radius:12px;color:#5b21b6;font-size:13px;font-weight:bold}.zip-btn{background:#0f766e;color:white;flex:1}.zip-btn:disabled{opacity:.45;cursor:not-allowed}.progress-track{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#06b6d4);transition:width .2s}
-footer{text-align:center;color:#64748b;font-size:12px;margin:22px 0 8px;line-height:1.6}
-@media(max-width:600px){header h1{font-size:25px}.card{padding:16px}.controls{grid-template-columns:1fr}.preview-grid{grid-template-columns:1fr}.preview img{height:180px}.stats{gap:5px}.stat strong{font-size:14px}.buttons button{width:100%}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ede9fe,#dbeafe);color:#202033}
+.container{max-width:1000px;margin:auto}
+header{text-align:center;margin:8px 0 24px}
+header h1{font-size:30px;color:#6d28d9;margin:8px 0}
+header p{color:#5b6475;margin:0}
+.card{background:#fff;padding:22px;border-radius:20px;box-shadow:0 8px 28px #312e8118;margin-bottom:18px}
+.upload{border:2px dashed #8b5cf6;border-radius:16px;background:#faf7ff;padding:28px 16px;text-align:center;cursor:pointer}
+.upload strong{display:block;color:#6d28d9;font-size:19px;margin:8px}
+.upload input{max-width:100%;margin-top:12px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+label{font-weight:bold;font-size:14px;display:block;margin-bottom:8px}
+select,input[type=range]{width:100%}
+select{padding:12px;border:1px solid #d1d5db;border-radius:10px;background:white}
+.range-line{display:flex;justify-content:space-between;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+button{border:0;border-radius:11px;padding:13px 18px;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:#6d28d9;color:white}
+.secondary{background:#e9d5ff;color:#581c87}
+.success{background:#059669;color:white}
+.danger{background:#fee2e2;color:#991b1b}
+#status{margin-top:14px;color:#4b5563;font-size:14px;min-height:20px}
+#results{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{border:1px solid #e5e7eb;border-radius:14px;padding:12px;min-width:0}
+.item img{width:100%;height:145px;object-fit:contain;background:#f3f4f6;border-radius:9px}
+.item h3{font-size:15px;overflow-wrap:anywhere;margin:10px 0 6px}
+.meta{font-size:12px;color:#64748b;line-height:1.6}
+.item button{width:100%;margin-top:10px;padding:10px}
+.hidden{display:none!important}
+footer{text-align:center;color:#64748b;font-size:12px;padding:12px}
+@media(max-width:600px){body{padding:12px}.card{padding:16px}.controls{grid-template-columns:1fr}header h1{font-size:25px}}
 </style>
 </head>
 <body>
 <div class="container">
-<header><h1>🖼️ Image Compressor Pro</h1><p>Compress, resize and convert images easily.</p></header>
-<div class="card">
-<div class="upload-box" id="uploadBox"><div class="upload-icon">📁</div><h3>Choose Your Images</h3><p>Tap here to browse your phone</p><p>JPG, PNG and WebP • Multiple images supported</p></div>
-<input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple>
-<div class="controls">
-<div class="control-group"><label>Compression Quality <span class="range-value" id="qualityValue">75%</span></label><input type="range" id="quality" min="10" max="100" value="75"></div>
-<div class="control-group"><label>Output Format</label><select id="format"><option value="image/webp">WebP</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
-<div class="control-group"><label>Resize Width (pixels)</label><input type="number" id="width" min="1" placeholder="Original width"></div>
-<div class="control-group"><label>Resize Height (pixels)</label><input type="number" id="height" min="1" placeholder="Original height"></div>
-</div>
-<div class="checkbox"><input type="checkbox" id="aspect" checked><label for="aspect">Maintain original aspect ratio</label></div>
-<div class="buttons"><button class="compress-btn" id="compressBtn">✨ Compress All Images</button><button class="reset-btn" id="resetBtn">Reset All</button></div><div class="batch-tools"><span id="selectionInfo">No images selected</span><button id="zipBtn" class="zip-btn" disabled>📦 Download All as ZIP</button></div>
-<div class="status" id="status" aria-live="polite"></div>
-</div>
-<div class="card results" id="results"><h2>📊 Compression Results</h2><div id="resultList"></div></div>
-<footer>🔒 Private processing — your photos stay on your device.<br>Saved images appear in Pictures / ImageCompressorPro.</footer>
+<header><h1>🖼️ Image Compressor Pro</h1><p>Compress images in batches — fast, private and right on your device.</p></header>
+<section class="card">
+  <div class="upload" id="dropArea">
+    <div style="font-size:42px">📁</div>
+    <strong>Select or drop multiple images</strong>
+    <span style="font-size:13px;color:#64748b">Your images stay on your device.</span><br>
+    <input id="fileInput" type="file" accept="image/*" multiple>
+  </div>
+  <div class="controls">
+    <div><label for="quality">Compression quality <span id="qualityValue">75%</span></label><input id="quality" type="range" min="10" max="100" value="75"><div class="range-line"><span>Smaller file</span><span>Higher quality</span></div></div>
+    <div><label for="format">Output format</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG (lossless)</option></select></div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="compressBtn" disabled>⚡ Compress All</button>
+    <button class="success" id="zipBtn" disabled>📦 Download All as ZIP</button>
+    <button class="secondary" id="clearBtn" disabled>Clear</button>
+  </div>
+  <div id="status" role="status">Choose one or more images to begin.</div>
+</section>
+<section class="card hidden" id="resultsCard">
+  <h2 style="margin-top:0;color:#6d28d9">Compressed images</h2>
+  <div id="summary" class="meta" style="margin-bottom:14px"></div>
+  <div id="results"></div>
+</section>
+<footer>Image Compressor Pro · Works offline after first visit · No image uploads</footer>
 </div>
 <script>
-const $=id=>document.getElementById(id);
-const fileInput=$("fileInput"),uploadBox=$("uploadBox"),quality=$("quality"),qualityValue=$("qualityValue"),format=$("format"),widthInput=$("width"),heightInput=$("height"),aspect=$("aspect"),compressBtn=$("compressBtn"),resetBtn=$("resetBtn"),results=$("results"),resultList=$("resultList"),status=$("status"),zipBtn=$("zipBtn"),selectionInfo=$("selectionInfo");
-let files=[],compressedResults=[],firstImage=null;
-function formatSize(bytes){if(bytes<1024)return bytes+" B";if(bytes<1048576)return(bytes/1024).toFixed(1)+" KB";return(bytes/1048576).toFixed(2)+" MB"}
-quality.addEventListener("input",()=>qualityValue.textContent=quality.value+"%");
-uploadBox.addEventListener("click",()=>fileInput.click());
-fileInput.addEventListener("change",e=>{addFiles(e.target.files);fileInput.value=""});
-uploadBox.addEventListener("dragover",e=>{e.preventDefault();uploadBox.classList.add("dragover")});
-uploadBox.addEventListener("dragleave",()=>uploadBox.classList.remove("dragover"));
-uploadBox.addEventListener("drop",e=>{e.preventDefault();uploadBox.classList.remove("dragover");addFiles(e.dataTransfer.files)});
-function addFiles(selected){
- const incoming=Array.from(selected).filter(f=>["image/jpeg","image/png","image/webp"].includes(f.type));
- if(incoming.length!==selected.length)status.textContent="Unsupported files skipped. Choose JPG, PNG or WebP.";
- if(!incoming.length)return;
- files.push(...incoming);status.textContent=files.length+" image(s) ready.";selectionInfo.textContent=files.length+" image(s) selected";
- firstImage=null;widthInput.value="";heightInput.value="";
- const u=URL.createObjectURL(incoming[0]),im=new Image();
- im.onload=()=>{firstImage=im;widthInput.placeholder="Original: "+im.naturalWidth;heightInput.placeholder="Original: "+im.naturalHeight;URL.revokeObjectURL(u)};
- im.onerror=()=>URL.revokeObjectURL(u);im.src=u;
-}
-widthInput.addEventListener("input",()=>{if(aspect.checked&&firstImage&&+widthInput.value>0)heightInput.value=Math.round(+widthInput.value*firstImage.naturalHeight/firstImage.naturalWidth)});
-heightInput.addEventListener("input",()=>{if(aspect.checked&&firstImage&&+heightInput.value>0)widthInput.value=Math.round(+heightInput.value*firstImage.naturalWidth/firstImage.naturalHeight)});
-function loadImage(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>resolve({img,url});img.onerror=()=>{URL.revokeObjectURL(url);reject(Error("Could not read "+file.name))};img.src=url})}
-function compressImage(file,img){
- return new Promise((resolve,reject)=>{
-  let w=Number(widthInput.value)||img.naturalWidth,h=Number(heightInput.value)||img.naturalHeight;
-  if(aspect.checked){if(widthInput.value)h=Math.round(w*img.naturalHeight/img.naturalWidth);else if(heightInput.value)w=Math.round(h*img.naturalWidth/img.naturalHeight)}
-  if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>12000||h>12000){reject(Error("Invalid dimensions (maximum 12000 × 12000)."));return}
-  const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
-  const ctx=canvas.getContext("2d");if(!ctx){reject(Error("Canvas unavailable"));return}
-  if(format.value==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h)}
-  ctx.drawImage(img,0,0,w,h);
-  const mime=format.value,ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[mime];
-  canvas.toBlob(blob=>{if(!blob){reject(Error("This format is not supported by this device"));return}
-   resolve({blob,name:file.name.replace(/\.[^/.]+$/,"")+"_compressed."+ext,width:w,height:h,mime});
-  },mime,Number(quality.value)/100);
- });
-}
-compressBtn.addEventListener("click",async()=>{
- if(!files.length){status.textContent="Please choose at least one image.";return}
- compressBtn.disabled=true;zipBtn.disabled=true;compressBtn.textContent="Compressing…";
- resultList.innerHTML="";compressedResults.forEach(x=>URL.revokeObjectURL(x.outputUrl));compressedResults=[];results.style.display="block";
- const progress=document.createElement("div");progress.className="progress-track";
- const fill=document.createElement("div");fill.className="progress-fill";progress.appendChild(fill);resultList.appendChild(progress);
- let completed=0;
- for(const file of files){
-  let loaded;
-  try{
-   loaded=await loadImage(file);
-   const out=await compressImage(file,loaded.img);
-   URL.revokeObjectURL(loaded.url);
-   const outputUrl=URL.createObjectURL(out.blob),saving=Math.max(0,(1-out.blob.size/file.size)*100);
-   const item={...out,original:file,outputUrl,saving};compressedResults.push(item);showResult(item);
-  }catch(err){
-   if(loaded?.url)URL.revokeObjectURL(loaded.url);
-   const p=document.createElement("p");p.style.cssText="padding:8px;color:#b91c1c;font-size:13px";p.textContent=file.name+": "+err.message;resultList.appendChild(p);
-  }
-  completed++;fill.style.width=(completed/files.length*100)+"%";
-  status.textContent="Processed "+completed+" of "+files.length+" images…";
- }
- zipBtn.disabled=compressedResults.length===0;
- selectionInfo.textContent=compressedResults.length+" of "+files.length+" image(s) compressed";
- status.textContent=compressedResults.length+" image(s) processed. "+(files.length-compressedResults.length)+" failed.";
- compressBtn.disabled=false;compressBtn.textContent="✨ Compress All Images";
-});
-function downloadItem(item){
- const reader=new FileReader();
- reader.onload=()=>{if(window.Android&&Android.saveImage){Android.saveImage(reader.result,item.name,item.mime)}else{const a=document.createElement("a");a.href=item.outputUrl;a.download=item.name;a.click()}};
- reader.onerror=()=>status.textContent="Could not prepare image for saving.";
- reader.readAsDataURL(item.blob);
-}
-function showResult(item){
- const card=document.createElement("div");card.className="image-card";
- const heading=document.createElement("h3");heading.textContent=item.original.name;
- const remove=document.createElement("button");remove.className="remove-btn";remove.textContent="Remove";
- remove.addEventListener("click",()=>{URL.revokeObjectURL(item.outputUrl);URL.revokeObjectURL(originalUrl);card.remove();compressedResults=compressedResults.filter(x=>x!==item);if(!compressedResults.length)results.style.display="none"});
- heading.appendChild(remove);
- const grid=document.createElement("div");grid.className="preview-grid";
- const originalUrl=URL.createObjectURL(item.original);
- function preview(title,src,detail){const box=document.createElement("div");box.className="preview";const p=document.createElement("p");p.textContent=title;const im=document.createElement("img");im.src=src;im.alt=title;const d=document.createElement("p");d.textContent=detail;box.append(p,im,d);return box}
- grid.append(preview("Original",originalUrl,formatSize(item.original.size)),preview("Compressed",item.outputUrl,formatSize(item.blob.size)));
- const stats=document.createElement("div");stats.className="stats";
- [["Original",formatSize(item.original.size)],["Compressed",formatSize(item.blob.size)],["Saved",item.saving.toFixed(1)+"%"]].forEach(([k,v])=>{const s=document.createElement("div");s.className="stat";const b=document.createElement("strong");b.textContent=v;const sp=document.createElement("span");sp.textContent=k;s.append(b,sp);stats.appendChild(s)});
- const dim=document.createElement("p");dim.style.cssText="margin-top:12px;font-size:12px;color:#64748b";dim.textContent="Output: "+item.width+" × "+item.height+" pixels";
- const btn=document.createElement("button");btn.className="download-btn";btn.textContent="⬇ Save Image to Phone";btn.addEventListener("click",()=>downloadItem(item));
- card.append(heading,grid,stats,dim,btn);resultList.appendChild(card);
-}
-
-// Lightweight standards-compliant ZIP writer (STORE method; no external library).
-function crcTableBuild(){const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;}
-const CRC_TABLE=crcTableBuild();
-function crc32(data){let c=0xFFFFFFFF;for(let i=0;i<data.length;i++)c=CRC_TABLE[(c^data[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
-function zip16(v){return[v&255,(v>>>8)&255];}
-function zip32(v){return[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
-function createZip(entries){
- const enc=new TextEncoder(),localParts=[],centralParts=[];let offset=0;
- for(const entry of entries){
-  const name=enc.encode(entry.name),data=entry.bytes,crc=crc32(data);
-  const local=new Uint8Array([...zip32(0x04034b50),...zip16(20),...zip16(0x0800),...zip16(0),...zip16(0),...zip16(0),...zip32(crc),...zip32(data.length),...zip32(data.length),...zip16(name.length),...zip16(0),...name,...data]);
-  localParts.push(local);
-  const central=new Uint8Array([...zip32(0x02014b50),...zip16(20),...zip16(20),...zip16(0x0800),...zip16(0),...zip16(0),...zip16(0),...zip32(crc),...zip32(data.length),...zip32(data.length),...zip16(name.length),...zip16(0),...zip16(0),...zip16(0),...zip16(0),...zip32(0),...zip32(offset),...name]);
-  centralParts.push(central);offset+=local.length;
- }
- const centralSize=centralParts.reduce((n,x)=>n+x.length,0),count=entries.length;
- const end=new Uint8Array([...zip32(0x06054b50),...zip16(0),...zip16(0),...zip16(count),...zip16(count),...zip32(centralSize),...zip32(offset),...zip16(0)]);
- return new Blob([...localParts,...centralParts,end],{type:"application/zip"});
-}
-zipBtn.addEventListener("click",async()=>{
- if(!compressedResults.length)return;
- zipBtn.disabled=true;zipBtn.textContent="Building ZIP…";
- try{
-  const entries=[];
-  for(const item of compressedResults)entries.push({name:item.name,bytes:new Uint8Array(await item.blob.arrayBuffer())});
-  const blob=createZip(entries),url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="ImageCompressorPro-Compressed-Images.zip";document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),30000);
-  status.textContent="ZIP downloaded with "+entries.length+" compressed image(s). Check Downloads.";
- }catch(err){status.textContent="ZIP creation failed: "+err.message;}
- zipBtn.disabled=false;zipBtn.textContent="📦 Download All as ZIP";
-});
-
-resetBtn.addEventListener("click",()=>{compressedResults.forEach(x=>{URL.revokeObjectURL(x.outputUrl)});files=[];compressedResults=[];firstImage=null;resultList.innerHTML="";fileInput.value="";widthInput.value="";heightInput.value="";widthInput.placeholder="Original width";heightInput.placeholder="Original height";results.style.display="none";zipBtn.disabled=true;selectionInfo.textContent="No images selected";status.textContent="All images cleared."});
+const fileInput=document.getElementById('fileInput'), quality=document.getElementById('quality'),
+qualityValue=document.getElementById('qualityValue'), format=document.getElementById('format'),
+compressBtn=document.getElementById('compressBtn'),zipBtn=document.getElementById('zipBtn'),
+clearBtn=document.getElementById('clearBtn'),statusEl=document.getElementById('status'),
+resultsEl=document.getElementById('results'),resultsCard=document.getElementById('resultsCard'),
+summary=document.getElementById('summary'),dropArea=document.getElementById('dropArea');
+let selectedFiles=[],compressedResults=[];
+quality.addEventListener('input',()=>qualityValue.textContent=quality.value+'%');
+fileInput.addEventListener('change',()=>{selectedFiles=Array.from(fileInput.files||[]).filter(f=>f.type.startsWith('image/'));compressedResults=[];renderEmpty();});
+function renderEmpty(){compressBtn.disabled=!selectedFiles.length;zipBtn.disabled=true;clearBtn.disabled=!selectedFiles.length;resultsCard.classList.add('hidden');statusEl.textContent=selectedFiles.length?selectedFiles.length+' image(s) selected. Tap Compress All.':'Choose one or more images to begin.';}
+['dragenter','dragover'].forEach(ev=>dropArea.addEventListener(ev,e=>{e.preventDefault();dropArea.style.background='#ede9fe'}));
+['dragleave','drop'].forEach(ev=>dropArea.addEventListener(ev,e=>{e.preventDefault();dropArea.style.background='#faf7ff'}));
+dropArea.addEventListener('drop',e=>{selectedFiles=Array.from(e.dataTransfer.files||[]).filter(f=>f.type.startsWith('image/'));compressedResults=[];renderEmpty();});
+function safeName(name){return name.replace(/\.[^.]+$/,'').replace(/[^\w.-]+/g,'_')||'image';}
+function blobFromCanvas(file,mime,q){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext('2d');if(mime==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);}ctx.drawImage(img,0,0);canvas.toBlob(b=>{URL.revokeObjectURL(url);if(b)resolve(b);else reject(new Error('This image format could not be processed.'));},mime,q); }catch(err){URL.revokeObjectURL(url);reject(err);}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not read '+file.name));};img.src=url;});}
+function extension(mime){return mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg';}
+compressBtn.addEventListener('click',async()=>{if(!selectedFiles.length)return;compressBtn.disabled=true;zipBtn.disabled=true;compressedResults=[];resultsEl.innerHTML='';resultsCard.classList.remove('hidden');let totalBefore=0,totalAfter=0,failed=0;const mime=format.value,q=Number(quality.value)/100;
+for(let i=0;i<selectedFiles.length;i++){const file=selectedFiles[i];statusEl.textContent=`Compressing ${i+1} of ${selectedFiles.length}: ${file.name}`;try{const blob=await blobFromCanvas(file,mime,q);const outName=safeName(file.name)+'.'+extension(mime);compressedResults.push({name:outName,blob});totalBefore+=file.size;totalAfter+=blob.size;const card=document.createElement('div');card.className='item';const img=document.createElement('img');img.alt='Compressed preview';img.src=URL.createObjectURL(blob);const title=document.createElement('h3');title.textContent=outName;const meta=document.createElement('div');meta.className='meta';const saved=file.size?Math.max(0,(1-blob.size/file.size)*100):0;meta.textContent=`Original: ${formatBytes(file.size)} · Compressed: ${formatBytes(blob.size)} · Saved: ${saved.toFixed(1)}%`;const btn=document.createElement('button');btn.className='secondary';btn.textContent='⬇ Download image';btn.addEventListener('click',()=>downloadBlob(blob,outName));card.append(img,title,meta,btn);resultsEl.append(card);}catch(err){failed++;}}
+summary.textContent=`Completed ${compressedResults.length} of ${selectedFiles.length} · Total: ${formatBytes(totalBefore)} → ${formatBytes(totalAfter)}${failed?' · Failed: '+failed:''}`;
+statusEl.textContent=compressedResults.length?'Compression complete. You can download images individually or as a ZIP.':'No images could be compressed.';
+zipBtn.disabled=!compressedResults.length;compressBtn.disabled=false;});
+function formatBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB';}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function crc32(bytes){let c=~0;for(let i=0;i<bytes.length;i++){c^=bytes[i];for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xEDB88320:0);}return (~c)>>>0;}
+function u16(v){return [v&255,(v>>>8)&255];}function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+async function createZip(files){const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;for(const f of files){const name=enc.encode(f.name),data=new Uint8Array(await f.blob.arrayBuffer()),crc=crc32(data);const local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...name,...data]);locals.push(local);const central=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...name]);centrals.push(central);offset+=local.length;}const centralSize=centrals.reduce((s,a)=>s+a.length,0);const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(centralSize),...u32(offset),...u16(0)]);return new Blob([...locals,...centrals,end],{type:'application/zip'});}
+zipBtn.addEventListener('click',async()=>{if(!compressedResults.length)return;zipBtn.disabled=true;zipBtn.textContent='Creating ZIP…';try{const blob=await createZip(compressedResults);downloadBlob(blob,'ImageCompressorPro-Images.zip');statusEl.textContent='ZIP downloaded successfully.';}catch(e){statusEl.textContent='ZIP creation failed: '+e.message;}finally{zipBtn.disabled=false;zipBtn.textContent='📦 Download All as ZIP';}});
+clearBtn.addEventListener('click',()=>{selectedFiles=[];compressedResults=[];fileInput.value='';resultsEl.innerHTML='';renderEmpty();});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker registration failed',e)));}
 </script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(err => {
-      console.warn("Service worker registration failed:", err);
-    });
-  });
-}
-</script>
-
-</body>
-</html>
+</body></html>
