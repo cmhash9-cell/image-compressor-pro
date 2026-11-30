@@ -51,7 +51,7 @@ button:disabled{opacity:.55}
 .stat strong{display:block;color:#6d28d9;font-size:16px;margin-bottom:5px;overflow-wrap:anywhere}
 .stat span{font-size:11px;color:#64748b}
 .status{text-align:center;color:#059669;font-weight:bold;font-size:13px;margin-top:14px;line-height:1.5}
-.remove-btn{float:right;background:#fee2e2;color:#dc2626;padding:7px 10px;font-size:12px}
+.remove-btn{float:right;background:#fee2e2;color:#dc2626;padding:7px 10px;font-size:12px}.batch-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;padding:13px;background:#f5f3ff;border-radius:12px;color:#5b21b6;font-size:13px;font-weight:bold}.zip-btn{background:#0f766e;color:white;flex:1}.zip-btn:disabled{opacity:.45;cursor:not-allowed}.progress-track{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#06b6d4);transition:width .2s}
 footer{text-align:center;color:#64748b;font-size:12px;margin:22px 0 8px;line-height:1.6}
 @media(max-width:600px){header h1{font-size:25px}.card{padding:16px}.controls{grid-template-columns:1fr}.preview-grid{grid-template-columns:1fr}.preview img{height:180px}.stats{gap:5px}.stat strong{font-size:14px}.buttons button{width:100%}}
 </style>
@@ -69,7 +69,7 @@ footer{text-align:center;color:#64748b;font-size:12px;margin:22px 0 8px;line-hei
 <div class="control-group"><label>Resize Height (pixels)</label><input type="number" id="height" min="1" placeholder="Original height"></div>
 </div>
 <div class="checkbox"><input type="checkbox" id="aspect" checked><label for="aspect">Maintain original aspect ratio</label></div>
-<div class="buttons"><button class="compress-btn" id="compressBtn">✨ Compress Images</button><button class="reset-btn" id="resetBtn">Reset All</button></div>
+<div class="buttons"><button class="compress-btn" id="compressBtn">✨ Compress All Images</button><button class="reset-btn" id="resetBtn">Reset All</button></div><div class="batch-tools"><span id="selectionInfo">No images selected</span><button id="zipBtn" class="zip-btn" disabled>📦 Download All as ZIP</button></div>
 <div class="status" id="status" aria-live="polite"></div>
 </div>
 <div class="card results" id="results"><h2>📊 Compression Results</h2><div id="resultList"></div></div>
@@ -77,7 +77,7 @@ footer{text-align:center;color:#64748b;font-size:12px;margin:22px 0 8px;line-hei
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const fileInput=$("fileInput"),uploadBox=$("uploadBox"),quality=$("quality"),qualityValue=$("qualityValue"),format=$("format"),widthInput=$("width"),heightInput=$("height"),aspect=$("aspect"),compressBtn=$("compressBtn"),resetBtn=$("resetBtn"),results=$("results"),resultList=$("resultList"),status=$("status");
+const fileInput=$("fileInput"),uploadBox=$("uploadBox"),quality=$("quality"),qualityValue=$("qualityValue"),format=$("format"),widthInput=$("width"),heightInput=$("height"),aspect=$("aspect"),compressBtn=$("compressBtn"),resetBtn=$("resetBtn"),results=$("results"),resultList=$("resultList"),status=$("status"),zipBtn=$("zipBtn"),selectionInfo=$("selectionInfo");
 let files=[],compressedResults=[],firstImage=null;
 function formatSize(bytes){if(bytes<1024)return bytes+" B";if(bytes<1048576)return(bytes/1024).toFixed(1)+" KB";return(bytes/1048576).toFixed(2)+" MB"}
 quality.addEventListener("input",()=>qualityValue.textContent=quality.value+"%");
@@ -90,7 +90,7 @@ function addFiles(selected){
  const incoming=Array.from(selected).filter(f=>["image/jpeg","image/png","image/webp"].includes(f.type));
  if(incoming.length!==selected.length)status.textContent="Unsupported files skipped. Choose JPG, PNG or WebP.";
  if(!incoming.length)return;
- files.push(...incoming);status.textContent=files.length+" image(s) ready.";
+ files.push(...incoming);status.textContent=files.length+" image(s) ready.";selectionInfo.textContent=files.length+" image(s) selected";
  firstImage=null;widthInput.value="";heightInput.value="";
  const u=URL.createObjectURL(incoming[0]),im=new Image();
  im.onload=()=>{firstImage=im;widthInput.placeholder="Original: "+im.naturalWidth;heightInput.placeholder="Original: "+im.naturalHeight;URL.revokeObjectURL(u)};
@@ -116,14 +116,30 @@ function compressImage(file,img){
 }
 compressBtn.addEventListener("click",async()=>{
  if(!files.length){status.textContent="Please choose at least one image.";return}
- compressBtn.disabled=true;compressBtn.textContent="Compressing…";resultList.innerHTML="";compressedResults=[];results.style.display="block";
+ compressBtn.disabled=true;zipBtn.disabled=true;compressBtn.textContent="Compressing…";
+ resultList.innerHTML="";compressedResults.forEach(x=>URL.revokeObjectURL(x.outputUrl));compressedResults=[];results.style.display="block";
+ const progress=document.createElement("div");progress.className="progress-track";
+ const fill=document.createElement("div");fill.className="progress-fill";progress.appendChild(fill);resultList.appendChild(progress);
+ let completed=0;
  for(const file of files){
-  try{const {img,url}=await loadImage(file);const out=await compressImage(file,img);URL.revokeObjectURL(url);
+  let loaded;
+  try{
+   loaded=await loadImage(file);
+   const out=await compressImage(file,loaded.img);
+   URL.revokeObjectURL(loaded.url);
    const outputUrl=URL.createObjectURL(out.blob),saving=Math.max(0,(1-out.blob.size/file.size)*100);
    const item={...out,original:file,outputUrl,saving};compressedResults.push(item);showResult(item);
-  }catch(err){const p=document.createElement("p");p.textContent=file.name+": "+err.message;resultList.appendChild(p)}
+  }catch(err){
+   if(loaded?.url)URL.revokeObjectURL(loaded.url);
+   const p=document.createElement("p");p.style.cssText="padding:8px;color:#b91c1c;font-size:13px";p.textContent=file.name+": "+err.message;resultList.appendChild(p);
+  }
+  completed++;fill.style.width=(completed/files.length*100)+"%";
+  status.textContent="Processed "+completed+" of "+files.length+" images…";
  }
- status.textContent=compressedResults.length+" image(s) processed.";compressBtn.disabled=false;compressBtn.textContent="✨ Compress Images";
+ zipBtn.disabled=compressedResults.length===0;
+ selectionInfo.textContent=compressedResults.length+" of "+files.length+" image(s) compressed";
+ status.textContent=compressedResults.length+" image(s) processed. "+(files.length-compressedResults.length)+" failed.";
+ compressBtn.disabled=false;compressBtn.textContent="✨ Compress All Images";
 });
 function downloadItem(item){
  const reader=new FileReader();
@@ -147,7 +163,41 @@ function showResult(item){
  const btn=document.createElement("button");btn.className="download-btn";btn.textContent="⬇ Save Image to Phone";btn.addEventListener("click",()=>downloadItem(item));
  card.append(heading,grid,stats,dim,btn);resultList.appendChild(card);
 }
-resetBtn.addEventListener("click",()=>{compressedResults.forEach(x=>{URL.revokeObjectURL(x.outputUrl)});files=[];compressedResults=[];firstImage=null;resultList.innerHTML="";fileInput.value="";widthInput.value="";heightInput.value="";widthInput.placeholder="Original width";heightInput.placeholder="Original height";results.style.display="none";status.textContent="All images cleared."});
+
+// Lightweight standards-compliant ZIP writer (STORE method; no external library).
+function crcTableBuild(){const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;}
+const CRC_TABLE=crcTableBuild();
+function crc32(data){let c=0xFFFFFFFF;for(let i=0;i<data.length;i++)c=CRC_TABLE[(c^data[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
+function zip16(v){return[v&255,(v>>>8)&255];}
+function zip32(v){return[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+function createZip(entries){
+ const enc=new TextEncoder(),localParts=[],centralParts=[];let offset=0;
+ for(const entry of entries){
+  const name=enc.encode(entry.name),data=entry.bytes,crc=crc32(data);
+  const local=new Uint8Array([...zip32(0x04034b50),...zip16(20),...zip16(0x0800),...zip16(0),...zip16(0),...zip16(0),...zip32(crc),...zip32(data.length),...zip32(data.length),...zip16(name.length),...zip16(0),...name,...data]);
+  localParts.push(local);
+  const central=new Uint8Array([...zip32(0x02014b50),...zip16(20),...zip16(20),...zip16(0x0800),...zip16(0),...zip16(0),...zip16(0),...zip32(crc),...zip32(data.length),...zip32(data.length),...zip16(name.length),...zip16(0),...zip16(0),...zip16(0),...zip16(0),...zip32(0),...zip32(offset),...name]);
+  centralParts.push(central);offset+=local.length;
+ }
+ const centralSize=centralParts.reduce((n,x)=>n+x.length,0),count=entries.length;
+ const end=new Uint8Array([...zip32(0x06054b50),...zip16(0),...zip16(0),...zip16(count),...zip16(count),...zip32(centralSize),...zip32(offset),...zip16(0)]);
+ return new Blob([...localParts,...centralParts,end],{type:"application/zip"});
+}
+zipBtn.addEventListener("click",async()=>{
+ if(!compressedResults.length)return;
+ zipBtn.disabled=true;zipBtn.textContent="Building ZIP…";
+ try{
+  const entries=[];
+  for(const item of compressedResults)entries.push({name:item.name,bytes:new Uint8Array(await item.blob.arrayBuffer())});
+  const blob=createZip(entries),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="ImageCompressorPro-Compressed-Images.zip";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  status.textContent="ZIP downloaded with "+entries.length+" compressed image(s). Check Downloads.";
+ }catch(err){status.textContent="ZIP creation failed: "+err.message;}
+ zipBtn.disabled=false;zipBtn.textContent="📦 Download All as ZIP";
+});
+
+resetBtn.addEventListener("click",()=>{compressedResults.forEach(x=>{URL.revokeObjectURL(x.outputUrl)});files=[];compressedResults=[];firstImage=null;resultList.innerHTML="";fileInput.value="";widthInput.value="";heightInput.value="";widthInput.placeholder="Original width";heightInput.placeholder="Original height";results.style.display="none";zipBtn.disabled=true;selectionInfo.textContent="No images selected";status.textContent="All images cleared."});
 </script>
 
 <script>
