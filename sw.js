@@ -1,6 +1,6 @@
-const CACHE_NAME = "image-compressor-pro-v1";
+const CACHE_NAME = "image-compressor-pro-v2";
 const APP_SHELL = [
-
+  "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
